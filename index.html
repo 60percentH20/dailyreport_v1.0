@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Construction Daily Report</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin:20px;
+    background:white;
+    color:black;
+}
+
+h1{
+    text-align:center;
+}
+
+.section{
+    border:2px solid #333;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+input, textarea{
+    width:100%;
+    box-sizing:border-box;
+    padding:8px;
+    font-size:16px;
+}
+
+textarea{
+    min-height:220px;
+    resize:vertical;
+}
+
+#photoContainer{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:20px;
+}
+
+.photo{
+    border:1px solid #aaa;
+    padding:5px;
+}
+
+.photo img{
+    max-height:6in;
+    max-width:6in;
+    width:auto;
+    height:auto;
+    display:block;
+}
+
+.buttonRow{
+    text-align:center;
+    margin:30px;
+}
+
+button{
+    font-size:20px;
+    padding:15px 40px;
+    cursor:pointer;
+}
+
+@media print{
+
+    button,
+    input[type=file]{
+        display:none;
+    }
+
+    body{
+        margin:0.3in;
+    }
+
+    .section{
+        break-inside:avoid;
+    }
+
+    .photo{
+        break-inside:avoid;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Construction Daily Report</h1>
+
+<!-- PROJECT INFORMATION -->
+<div class="section">
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+        <!-- LEFT COLUMN -->
+        <div style="flex:3; min-width:300px;">
+
+            <label>Project Name</label>
+            <input type="text">
+
+            <br><br>
+
+            <label>Project Number</label>
+            <input type="text">
+
+            <br><br>
+
+            <label>Project Description</label>
+            <input type="text">
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div style="flex:1; min-width:180px;">
+
+            <label>Date</label>
+            <input type="date">
+
+            <br><br>
+
+            <label>Report Number</label>
+            <input type="text">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- WORK COMPLETED -->
+<div class="section">
+
+    <label>Work Completed Today</label>
+
+    <textarea></textarea>
+
+</div>
+
+<!-- PHOTOS -->
+<div class="section">
+
+    <label>Upload Photos</label>
+
+    <input type="file" id="photoUpload" multiple accept="image/*">
+
+    <div id="photoContainer"></div>
+
+</div>
+
+<!-- PRINT BUTTON -->
+<div class="buttonRow">
+
+    <button onclick="window.print()">Print</button>
+
+</div>
+
+<script>
+
+const upload = document.getElementById("photoUpload");
+const container = document.getElementById("photoContainer");
+
+upload.addEventListener("change", function(){
+
+    container.innerHTML = "";
+
+    [...this.files].forEach(file => {
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            const div = document.createElement("div");
+            div.className = "photo";
+
+            const img = document.createElement("img");
+            img.src = e.target.result;
+
+            div.appendChild(img);
+            container.appendChild(div);
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
